@@ -75,7 +75,7 @@
       backdrop-filter: blur(24px) saturate(180%);
       -webkit-backdrop-filter: blur(24px) saturate(180%);
       border-bottom: 1px solid var(--border);
-      padding: 18px 24px;
+      padding: 16px clamp(14px, 4vw, 24px);
       text-align: center;
     }
 
@@ -91,17 +91,17 @@
     /* Главный контейнер */
     main {
       max-width: 860px;
-      margin: 40px auto 0;
-      padding: 0 20px;
+      margin: clamp(20px, 6vw, 40px) auto 0;
+      padding: 0 clamp(14px, 4vw, 20px);
     }
 
     .hero {
       text-align: center;
-      margin-bottom: 44px;
+      margin-bottom: clamp(28px, 7vw, 44px);
     }
 
     .hero h1 {
-      font-size: 42px;
+      font-size: clamp(28px, 9vw, 42px);
       font-weight: 800;
       letter-spacing: -0.03em;
       line-height: 1.15;
@@ -112,9 +112,10 @@
     }
 
     .hero p {
-      font-size: 17px;
+      font-size: clamp(14px, 3.6vw, 17px);
       font-weight: 500;
       color: var(--text-sub);
+      padding: 0 8px;
     }
 
     /* Карточки задач */
@@ -125,8 +126,8 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-xl);
       box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      padding: 32px;
-      margin-bottom: 28px;
+      padding: clamp(18px, 5vw, 32px);
+      margin-bottom: clamp(18px, 4vw, 28px);
       transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-spring), border-color 0.35s var(--ease-spring);
     }
 
@@ -153,7 +154,7 @@
     }
 
     .task-title {
-      font-size: 19px;
+      font-size: clamp(16px, 4.2vw, 19px);
       font-weight: 700;
       color: var(--text-main);
       line-height: 1.5;
@@ -161,7 +162,7 @@
     }
 
     .task-desc {
-      font-size: 15px;
+      font-size: clamp(13px, 3.4vw, 15px);
       font-weight: 500;
       color: var(--text-sub);
       margin-bottom: 16px;
@@ -258,7 +259,7 @@
     .options-numbers {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 12px;
+      gap: clamp(6px, 2vw, 12px);
       margin-top: 16px;
     }
 
@@ -266,8 +267,8 @@
       background: var(--surface-elevated);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 14px 16px;
-      font-size: 15px;
+      padding: clamp(10px, 3vw, 14px) clamp(8px, 3vw, 16px);
+      font-size: clamp(13px, 3.4vw, 15px);
       font-weight: 600;
       font-family: inherit;
       color: var(--text-main);
@@ -317,14 +318,15 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 14px;
+      font-size: clamp(12.5px, 3.2vw, 14px);
       text-align: left;
     }
 
     th, td {
-      padding: 13px 18px;
+      padding: clamp(9px, 2.6vw, 13px) clamp(10px, 3.5vw, 18px);
       border-bottom: 1px solid var(--border);
       color: var(--text-main);
+      white-space: nowrap;
     }
 
     th {
@@ -437,7 +439,7 @@
       border: 1px solid var(--border);
       background: var(--surface-input);
       font-family: inherit;
-      font-size: 14px;
+      font-size: 16px;
       font-weight: 600;
       color: var(--text-main);
       outline: none;
@@ -469,7 +471,7 @@
       flex: 1;
       min-width: 170px;
       padding: 14px 18px;
-      font-size: 15px;
+      font-size: 16px;
       font-weight: 600;
       font-family: inherit;
       border-radius: var(--radius-md);
@@ -588,6 +590,25 @@
       color: #ffffff;
     }
 
+    /* Длинные формулы KaTeX не должны вылезать за карточку — 
+       разрешаем им скроллиться по горизонтали внутри своего блока */
+    .katex {
+      max-width: 100%;
+    }
+
+    .katex-html {
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 2px 0;
+    }
+
+    .katex-display {
+      overflow-x: auto;
+      overflow-y: hidden;
+      max-width: 100%;
+      padding: 4px 0;
+    }
+
     @keyframes smoothSlideIn {
       from {
         opacity: 0;
@@ -626,7 +647,7 @@
       background: #0f1422;
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: 24px;
+      padding: clamp(14px, 4vw, 24px);
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
       display: flex;
       flex-direction: column;
@@ -634,6 +655,7 @@
       position: relative;
       max-width: 95vw;
       max-height: 94vh;
+      overflow-y: auto;
       transform: scale(0.94);
       transition: transform 0.3s var(--ease-spring);
     }
@@ -643,8 +665,8 @@
     }
 
     .modal-viewport {
-      height: 74vh;
-      min-height: 500px;
+      height: min(74vh, 500px);
+      min-height: 280px;
       width: min(750px, 88vw);
       background: #ffffff;
       border-radius: 16px;
@@ -674,19 +696,22 @@
     .modal-header-row {
       width: 100%;
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
       margin-bottom: 14px;
     }
 
     .modal-caption {
-      font-size: 17px;
+      font-size: clamp(15px, 4vw, 17px);
       font-weight: 800;
       color: var(--text-main);
     }
 
     .modal-controls {
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
@@ -695,12 +720,13 @@
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid var(--border);
       color: var(--text-main);
-      padding: 7px 14px;
+      padding: 7px clamp(8px, 2.5vw, 14px);
       border-radius: var(--radius-md);
-      font-size: 13px;
+      font-size: clamp(11px, 3vw, 13px);
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s var(--ease-spring);
+      white-space: nowrap;
     }
 
     .btn-zoom:hover {
@@ -725,6 +751,33 @@
 
     .modal-close-btn:hover {
       background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* Доп. подстройка для очень узких экранов */
+    @media (max-width: 380px) {
+      .options-numbers {
+        gap: 6px;
+      }
+      .btn-option {
+        padding: 10px 6px;
+      }
+      .modal-controls {
+        gap: 6px;
+        justify-content: flex-end;
+        width: 100%;
+      }
+      .btn-zoom,
+      .modal-close-btn {
+        padding: 6px 10px;
+      }
+    }
+
+    /* Ландшафтная ориентация на телефоне — модалка не должна упираться в высоту */
+    @media (max-height: 480px) {
+      .modal-viewport {
+        height: min(60vh, 320px);
+        min-height: 220px;
+      }
     }
   </style>
 </head>
